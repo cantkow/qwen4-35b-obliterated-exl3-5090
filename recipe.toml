@@ -5,11 +5,11 @@
 # EXL3 4.00 bpw (mul1 codebook, 250x2048 Hessian calibration) quantization of OBLITERATUS/Qwen4-35B-A3B-OBLITERATED
 # (40 layers: 30 Gated DeltaNet + 10 Qwen Sparse Attention, 256 EXL3 4bpw mul1 routed experts top-8, lossless BF16
 # backbone/attention/shared experts/HC/head/vision, 128-shard FP8 PLE n-gram table in host RAM; ~41 GiB on disk,
-# ~24 GiB resident GPU weights). Convert from the pinned BF16 source with convert/quantize_exl3.py and set model_dir.
-repo = "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED"
-revision = "e933657bd3d583d63f6f45333f68a47b7f87408f"
+# ~24 GiB resident GPU weights).
+repo = "BobClawblaw/Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw"
+revision = "d7e1f60ea9a9552473b3058f9fc508dc0f22f973"
 served_name = "Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw"
-model_dir = ""                   # set to your converted EXL3 4bpw checkpoint directory in local.toml
+model_dir = ""                   # optional pre-staged checkpoint directory; empty downloads the pinned HF snapshot
 
 # OBLITERATUS/Qwen4-35B-A3B-OBLITERATED ships tiktoken.model without tokenizer.json; TensorFold's native server reads
 # tokenizer.json, chat_template.jinja and tokenizer_config.json from Qwen/Qwen4-35B-A3B's official tokenizer-compat/.

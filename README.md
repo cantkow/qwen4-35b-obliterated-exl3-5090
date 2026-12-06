@@ -1,6 +1,7 @@
 # Qwen4-35B-A3B-OBLITERATED EXL3 4bpw + DFlash2 on one 32 GB RTX 5090
 
-Serve an **EXL3 4.00 bpw (`mul1`)** quantization of [OBLITERATUS/Qwen4-35B-A3B-OBLITERATED](https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED)
+Serve [BobClawblaw/Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw](https://huggingface.co/BobClawblaw/Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw)
+(**EXL3 4.00 bpw `mul1`** quantization of [OBLITERATUS/Qwen4-35B-A3B-OBLITERATED](https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED))
 with the external block-8 speculative drafter [Blackfrost-AI/Cyber-Frost-35B-DFlash2](https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B-DFlash2)
 on a **single 32 GB NVIDIA GeForce RTX 5090 (`sm_120`)** using TensorFold's native CUDA engine.
 
@@ -38,7 +39,34 @@ on a **single 32 GB NVIDIA GeForce RTX 5090 (`sm_120`)** using TensorFold's nati
   C/C++ compiler (for building pinned `libjpeg-turbo 3.1.4.1` and `libwebp 1.6.0` vision codecs), Python 3.11+ (stdlib
   only for `cuda/`), and `ExLlamaV3 >= 1.7.0` + `torch` + `safetensors` if running `convert/quantize_exl3.py`.
 
-## Converting the BF16 Source to EXL3 4bpw
+## Quick start
+
+```sh
+cp local.example.toml local.toml          # optional: override zig/nvcc/host/port or point at a local model_dir
+python3 -m cuda validate                  # validate config and print the exact serve command
+python3 -m cuda up                        # downloads pinned EXL3 4bpw + DFlash2 + tokenizer, builds TensorFold, serves
+```
+
+Other commands:
+
+| Command | What it does |
+|---|---|
+| `python3 -m cuda validate` | checks `recipe.toml` + `local.toml` + env overrides without touching disk or network |
+| `python3 -m cuda download` | downloads pinned `BobClawblaw/Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw`, `Cyber-Frost-35B-DFlash2`, and Qwen4 `tokenizer-compat/` |
+| `python3 -m cuda build` | creates a detached worktree at `9e4055339` under `tf_cache`, runs `zig build native -Dsm=120`, and builds pinned `libjpeg-turbo 3.1.4.1` + `libwebp 1.6.0` into `../lib` |
+| `python3 -m cuda up` | checks free VRAM via `nvidia-smi`, ensures weights & binary, starts the server and waits for `/v1/models` |
+| `python3 -m cuda status` | prints pid, GPU memory usage, and `/v1/models` health |
+| `python3 -m cuda logs [-n 40]` | tails the server log |
+| `python3 -m cuda chat "PROMPT"` | sends a greedy completion to the running server and prints token speed |
+| `python3 -m cuda down` | stops the server `up` started |
+| `python3 -m cuda command` | prints the exact `tensorfold-native serve` command and environment |
+| `python3 -m cuda systemd` | writes a systemd service unit under `tf_cache` (does not install or enable it) |
+
+## Reproducing the EXL3 4bpw Quantization from Scratch (Optional)
+
+Pre-quantized weights are pinned directly in `recipe.toml` at
+[`BobClawblaw/Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw@d7e1f60ea9a9`](https://huggingface.co/BobClawblaw/Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw).
+To reproduce the conversion locally from `OBLITERATUS/Qwen4-35B-A3B-OBLITERATED`:
 
 ```sh
 python3 convert/quantize_exl3.py \
@@ -50,31 +78,8 @@ python3 convert/quantize_exl3.py \
 ```
 
 On a single RTX 5090, full 250×2048 Hessian calibration of all 40 layers takes ~50 minutes (~63 s/layer) and produces
-a self-contained ~41 GiB checkpoint (`model-00001..00003-of-00003.safetensors` + `backbone-bf16.safetensors` +
+the ~41 GiB checkpoint (`model-00001..00003-of-00003.safetensors` + `backbone-bf16.safetensors` +
 `ple-fp8-01..05.safetensors` + Qwen4 `tokenizer.json`).
-
-## Quick start
-
-```sh
-cp local.example.toml local.toml          # set model_dir to your converted EXL3 checkpoint (and zig/nvcc if needed)
-python3 -m cuda validate                  # validate config and print the exact serve command
-python3 -m cuda up                        # downloads DFlash2 drafter, builds pinned TensorFold, serves
-```
-
-Other commands:
-
-| Command | What it does |
-|---|---|
-| `python3 -m cuda validate` | checks `recipe.toml` + `local.toml` + env overrides without touching disk or network |
-| `python3 -m cuda download` | downloads pinned `Cyber-Frost-35B-DFlash2` drafter and Qwen4 `tokenizer-compat/` |
-| `python3 -m cuda build` | creates a detached worktree at `9e4055339` under `tf_cache`, runs `zig build native -Dsm=120`, and builds pinned `libjpeg-turbo 3.1.4.1` + `libwebp 1.6.0` into `../lib` |
-| `python3 -m cuda up` | checks free VRAM via `nvidia-smi`, ensures weights & binary, starts the server and waits for `/v1/models` |
-| `python3 -m cuda status` | prints pid, GPU memory usage, and `/v1/models` health |
-| `python3 -m cuda logs [-n 40]` | tails the server log |
-| `python3 -m cuda chat "PROMPT"` | sends a greedy completion to the running server and prints token speed |
-| `python3 -m cuda down` | stops the server `up` started |
-| `python3 -m cuda command` | prints the exact `tensorfold-native serve` command and environment |
-| `python3 -m cuda systemd` | writes a systemd service unit under `tf_cache` (does not install or enable it) |
 
 ## What the `qwen4-35b-5090-exl3` TensorFold branch adds
 
@@ -171,7 +176,7 @@ All keys live in [recipe.toml](recipe.toml) and can be overridden in `local.toml
 
 | Key | Default | Meaning |
 |---|---|---|
-| `model_dir` | `""` | Path to your locally converted EXL3 4bpw checkpoint (set in `local.toml`) |
+| `model_dir` | `""` | Optional pre-staged local EXL3 4bpw checkpoint directory (empty downloads pinned HF snapshot automatically) |
 | `drafter` | `"dflash2"` | `"dflash2"` (`Cyber-Frost-35B-DFlash2` block-8) or `"none"` (`--no-drafts`) |
 | `drafter_repo` | `"Blackfrost-AI/Cyber-Frost-35B-DFlash2"` | Hugging Face repo for the external DFlash2 drafter |
 | `drafter_revision` | `"964e316e..."` | Pinned 40-char commit SHA for the DFlash2 weights |

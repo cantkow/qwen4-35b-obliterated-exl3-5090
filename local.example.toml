@@ -1,8 +1,8 @@
 # Host-local overrides (copy to local.toml; gitignored).
 
 [model]
-# Path to your locally converted EXL3 4bpw checkpoint (produced by convert/quantize_exl3.py).
-model_dir = "/path/to/qwen4-35b-obliterated-exl3-4bpw"
+# Optional pre-staged local EXL3 4bpw checkpoint directory (empty downloads the pinned HF snapshot automatically).
+# model_dir = "/path/to/qwen4-35b-obliterated-exl3-4bpw"
 # Optional pre-staged DFlash2 drafter directory (empty uses pinned HF cache snapshot).
 # drafter_dir = "/path/to/Cyber-Frost-35B-DFlash2"
 

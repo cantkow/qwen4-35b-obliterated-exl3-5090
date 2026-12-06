@@ -13,7 +13,7 @@ class TestConfig(unittest.TestCase):
     def test_defaults_validate_cleanly(self) -> None:
         s = config.load(local_path=Path("/nonexistent/local.toml"), environ={})
         self.assertEqual(config.validate(s), [])
-        self.assertEqual(s.repo, "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED")
+        self.assertEqual(s.repo, "BobClawblaw/Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw")
         self.assertTrue(s.vision)
         self.assertEqual(s.context, 131072)
         self.assertEqual(s.chunk, 512)

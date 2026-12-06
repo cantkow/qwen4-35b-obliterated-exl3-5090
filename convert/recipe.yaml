@@ -1,0 +1,8 @@
+# ExLlamaV3 per-tensor bitrate recipe for Qwen4-35B-A3B-OBLITERATED:
+# - All 30,720 routed expert matrices (40 layers x 256 experts x 3 projections) -> 4.00 bpw EXL3 (mul1)
+# - All 261 dense / attention / GDN / shared expert / lm_head tensors -> 16 (unquantized; restored verbatim in BF16)
+target_bpw: 4.0
+head_bits: 16
+tensors:
+  "*": 16
+  "*.mlp.experts.*": 4

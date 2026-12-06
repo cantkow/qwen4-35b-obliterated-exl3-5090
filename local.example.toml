@@ -1,0 +1,26 @@
+# Host-local overrides (copy to local.toml; gitignored).
+
+[model]
+# Path to your locally converted EXL3 4bpw checkpoint (produced by convert/quantize_exl3.py).
+model_dir = "/path/to/qwen4-35b-obliterated-exl3-4bpw"
+# Optional pre-staged DFlash2 drafter directory (empty uses pinned HF cache snapshot).
+# drafter_dir = "/path/to/Cyber-Frost-35B-DFlash2"
+
+[engine]
+# zig = "~/.local/bin/zig"
+# nvcc = "/usr/local/cuda/bin/nvcc"
+# tensorfold_src = "/path/to/TensorFold"
+# binary = "/path/to/tensorfold-native"
+# lib_dir = "/path/to/tensorfold-native-libs"
+
+[local]
+host = "127.0.0.1"
+port = 30000
+# hf_cache = "~/.cache/huggingface"
+# tf_cache = "~/.cache/tensorfold-qwen4-35b-obliterated-exl3"
+
+[serve]
+# vision = true
+# context = 131072
+# drafter = "dflash2"
+# thinking = false

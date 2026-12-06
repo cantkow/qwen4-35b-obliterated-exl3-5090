@@ -62,7 +62,7 @@ class Settings:
     # [serve]
     profile: str = "chat"
     vision: bool = True
-    context: int = 131072
+    context: int = 262144
     parallel: int = 1
     drafts: bool = True
     drafter: str = "dflash2"

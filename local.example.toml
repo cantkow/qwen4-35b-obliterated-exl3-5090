@@ -21,6 +21,6 @@ port = 30000
 
 [serve]
 # vision = true
-# context = 131072
+# context = 262144
 # drafter = "dflash2"
 # thinking = false

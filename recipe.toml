@@ -27,7 +27,7 @@ drafter_dir = ""                 # optional pre-staged drafter directory; empty 
 # (based on qwen4-35b-5090-dflash2@b43ba144b / upstream ashhart/TensorFold df7412d48).
 tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
 tensorfold_branch = "qwen4-35b-5090-exl3"
-tensorfold_sha = "9e40553391f1ee9ddc8dd7d5ca452f0bf85553f4"
+tensorfold_sha = "882bee830e9e7cf222259b10f6ccb50fa60733b0"
 tensorfold_src = ""              # optional local TensorFold checkout; `build` adds a detached worktree under tf_cache
 zig = "~/.local/bin/zig"         # Zig 0.17.0 (.zig-version in the checkout)
 nvcc = "/usr/local/cuda/bin/nvcc"
@@ -45,8 +45,8 @@ tf_cache = "~/.cache/tensorfold-qwen4-35b-obliterated-exl3"
 [serve]
 profile = "chat"                 # chat (DFlash2 speculative drafts) | reference (--no-drafts, plain target decode)
 vision = true                    # load the 27-layer BF16 Qwen-VL vision tower (--vision, ~1.53 GiB VRAM, up to 4 images/req)
-context = 131072                 # 128K window fits 32 GB RTX 5090 with --vision + DFlash2 + chunk=512 (set vision=false for 196608+)
-parallel = 1                     # 1 stream fits 128K + vision + DFlash2 in 32 GB VRAM
+context = 262144                 # full 256K window fits 32 GB RTX 5090 with --vision + DFlash2 + chunk=512 (23.27 GiB model, 6.01 GiB/stream)
+parallel = 1                     # 1 stream fits 262K + vision + DFlash2 in 32 GB VRAM
 drafts = true                    # enable speculative decoding
 drafter = "dflash2"              # dflash2 (Cyber-Frost-35B-DFlash2 block-8) | none (--no-drafts)
 chunk = 512                      # TF_FLASHNEXT_CHUNK / TF_FLASHNEXT_CHUNK_SOLO (saves ~3.5 GiB scratch vs default)

@@ -178,9 +178,9 @@ All keys live in [recipe.toml](recipe.toml) and can be overridden in `local.toml
 | Key | Default | Meaning |
 |---|---|---|
 | `model_dir` | `""` | Optional pre-staged local EXL3 4bpw checkpoint directory (empty downloads pinned HF snapshot automatically) |
-| `drafter` | `"dflash2"` | `"dflash2"` (`Cyber-Frost-35B-DFlash2` block-8) or `"none"` (`--no-drafts`) |
-| `drafter_repo` | `"Blackfrost-AI/Cyber-Frost-35B-DFlash2"` | Hugging Face repo for the external DFlash2 drafter |
-| `drafter_revision` | `"964e316e..."` | Pinned 40-char commit SHA for the DFlash2 weights |
+| `drafter` | `"radixark"` | `"radixark"` (default `RadixArk/Qwen4-35B-A3B-Dflash2`, alias `"dflash2"`), `"blackfrost"` (cyber-specialized `Blackfrost-AI/Cyber-Frost-35B-DFlash2`, alias `"cyber"`), or `"none"` (`--no-drafts`) |
+| `drafter_repo` | `""` | Optional explicit Hugging Face repo override for the external DFlash2 drafter (empty uses the selected preset) |
+| `drafter_revision` | `""` | Optional explicit 40-char commit SHA override when `drafter_repo` is set |
 | `vision` | `true` | Load the 27-layer BF16 Qwen-VL vision tower (`--vision`, ~1.53 GiB VRAM, up to 4 images/request) |
 | `context` | `262144` | Context window in tokens (`1` to `262144`; full `262144` fits 32 GB RTX 5090 with `--vision` + DFlash2) |
 | `parallel` | `1` | Concurrent request streams |

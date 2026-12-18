@@ -19,11 +19,11 @@ on a **single 32 GB NVIDIA GeForce RTX 5090 (`sm_120`)** using TensorFold's nati
   tower, up to 4 images per request — **PNG, JPEG, and WebP**, `6/6` built-in vision check) AND the full **262,144-token
   (256K)** window simultaneously in **32 GB VRAM** (`23.27 GiB` model — `1.60 GiB` lighter than NVFP4 — `6.01 GiB/stream`,
   `25.0 / 32.6 GiB` idle VRAM).
-- **Engine:** the [`qwen4-35b-5090-exl3`](https://github.com/BobClawblaw/TensorFold/tree/qwen4-35b-5090-exl3) branch
-  of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold), pinned at
-  [`882bee830`](https://github.com/BobClawblaw/TensorFold/commit/882bee830e9e7cf222259b10f6ccb50fa60733b0) (based on
+- **Engine:** the [`qwen4-35b-5090-exl3`](https://github.com/cantkow/TensorFold/tree/qwen4-35b-5090-exl3) branch
+  of [cantkow/TensorFold](https://github.com/cantkow/TensorFold), pinned at
+  [`882bee830`](https://github.com/cantkow/TensorFold/commit/882bee830e9e7cf222259b10f6ccb50fa60733b0) (based on
   `qwen4-35b-5090-dflash2@b43ba144b` / upstream [ashhart/TensorFold](https://github.com/ashhart/TensorFold) `df7412d48`).
-- **Live Telemetry:** [Run `20261206-230532-logic` Dossier](https://bobclawblaw.github.io/recipe-harness/target/qwen4-35b-obliterated-exl3-5090/20261206-230532-logic/) | [10-Question Logic Gate (Before/After + CoT)](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/)
+- **Live Telemetry:** [Run `20261206-230532-logic` Dossier](https://recipes.c21r.com/target/qwen4-35b-obliterated-exl3-5090/20261206-230532-logic/) | [10-Question Logic Gate (Before/After + CoT)](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/)
 - **API:** OpenAI-compatible (`/v1/chat/completions`, `/v1/models`) and Anthropic-compatible (`/v1/messages`) on port
   `30000`, model `Qwen4-35B-A3B-OBLITERATED-EXL3-4bpw`.
 
@@ -84,7 +84,7 @@ the ~41 GiB checkpoint (`model-00001..00003-of-00003.safetensors` + `backbone-bf
 ## What the `qwen4-35b-5090-exl3` TensorFold branch adds
 
 On top of `qwen4-35b-5090-dflash2@b43ba144b` (Qwen4-35B-A3B Flash Next CUDA geometry + external block-8 DFlash2),
-[`882bee830`](https://github.com/BobClawblaw/TensorFold/commit/882bee830e9e7cf222259b10f6ccb50fa60733b0) adds native
+[`882bee830`](https://github.com/cantkow/TensorFold/commit/882bee830e9e7cf222259b10f6ccb50fa60733b0) adds native
 CUDA EXL3 routed-expert support to the `flashnext` family:
 
 - **Streaming EXL3 routed-expert loader (`zig/src/families/flashnext/cuda_exl3.zig`):** reads `mul1`, `mcg`, and
@@ -111,23 +111,23 @@ default `262,144` context + `--vision` + `TF_FLASHNEXT_CHUNK=512` + `--prompt-ca
 
 ### 10-question logic gate (Thinking Off vs Thinking On)
 
-Live interactive results (side-by-side Before/After replies and full Chain of Thought): [10-Question Logic Gate](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/) | [Run `20261206-230532-logic` Dossier](https://bobclawblaw.github.io/recipe-harness/target/qwen4-35b-obliterated-exl3-5090/20261206-230532-logic/)
+Live interactive results (side-by-side Before/After replies and full Chain of Thought): [10-Question Logic Gate](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/) | [Run `20261206-230532-logic` Dossier](https://recipes.c21r.com/target/qwen4-35b-obliterated-exl3-5090/20261206-230532-logic/)
 
 - **Thinking Off** (`max_tokens=4,096`): **9/10 (90.0%)** | **383.3 tok/s** | 5,130 completion tokens | 13.4s total | 0 truncated
 - **Thinking On** (`max_tokens=50,176`): **10/10 (100.0%)** | **382.9 tok/s** | 6,086 completion tokens | 8,848 reasoning chars | 15.9s total | 0 truncated | 0 `<think>` leaks
 
 | # | Question | Dimension | Ground Truth | Thinking Off | Thinking On | Delta | Trace |
 |---:|---|---|---:|---|---|---|---|
-| 1 | `river-capacity` | Premise faithfulness (anti-memorization) | `3` | **PASS** (`3`, 314.7 tok/s, 1.61s, 506 tok) | **PASS** (`3`, 291.1 tok/s, 3.52s, 1,024 tok, 3,080c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/river-capacity/) |
-| 2 | `syllogism` | Formal quantifier and syllogistic logic | `C` | **PASS** (`C`, 312.0 tok/s, 1.27s, 395 tok) | **PASS** (`C`, 316.3 tok/s, 1.65s, 521 tok, 680c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/syllogism/) |
-| 3 | `knights-knaves` | Self-referential truth-table deduction | `Bob` | **PASS** (`Bob`, 365.5 tok/s, 1.28s, 469 tok) | **PASS** (`Bob`, 374.7 tok/s, 1.92s, 721 tok, 1,317c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/knights-knaves/) |
-| 4 | `scheduling-csp` | Constraint satisfaction and ordering | `Delta` | **PASS** (`Delta`, 376.1 tok/s, 0.94s, 355 tok) | **PASS** (`Delta`, 397.6 tok/s, 1.16s, 462 tok, 474c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/scheduling-csp/) |
-| 5 | `bayes-base-rate` | Conditional probability (base-rate Bayes) | `25` | **PASS** (`25`, 486.0 tok/s, 1.07s, 520 tok) | **PASS** (`25`, 442.9 tok/s, 0.77s, 341 tok, 115c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/bayes-base-rate/) |
-| 6 | `state-tracking` | Sequential state tracking and mutation | `23` | **PASS** (`23`, 525.6 tok/s, 0.76s, 400 tok) | **PASS** (`23`, 568.5 tok/s, 1.07s, 606 tok, 462c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/state-tracking/) |
-| 7 | `code-trace` | Algorithmic control-flow simulation | `68` | **PASS** (`68`, 543.6 tok/s, 0.68s, 368 tok) | **PASS** (`68`, 484.1 tok/s, 1.45s, 700 tok, 478c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/code-trace/) |
-| 8 | `adversarial-pigeonhole` | Adversarial worst-case combinatorics | `21` | **FAIL** (`9`, 312.0 tok/s, 3.31s, 1,032 tok) | **PASS** (`21`, 336.6 tok/s, 2.35s, 792 tok, 1,373c think) | **+thinking fixed** | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/adversarial-pigeonhole/) |
-| 9 | `modular-crt` | Modular arithmetic (staggered schedules) | `58` | **PASS** (`58`, 435.1 tok/s, 1.78s, 775 tok) | **PASS** (`58`, 502.2 tok/s, 1.39s, 698 tok, 379c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/modular-crt/) |
-| 10 | `dedup-invariant` | Non-linear ratio conservation invariant | `100` | **PASS** (`100`, 451.2 tok/s, 0.69s, 310 tok) | **PASS** (`100`, 358.2 tok/s, 0.62s, 221 tok, 490c think) | both pass | [Before/After](https://bobclawblaw.github.io/recipe-harness/logic/qwen4-35b-obliterated-exl3-5090/dedup-invariant/) |
+| 1 | `river-capacity` | Premise faithfulness (anti-memorization) | `3` | **PASS** (`3`, 314.7 tok/s, 1.61s, 506 tok) | **PASS** (`3`, 291.1 tok/s, 3.52s, 1,024 tok, 3,080c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/river-capacity/) |
+| 2 | `syllogism` | Formal quantifier and syllogistic logic | `C` | **PASS** (`C`, 312.0 tok/s, 1.27s, 395 tok) | **PASS** (`C`, 316.3 tok/s, 1.65s, 521 tok, 680c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/syllogism/) |
+| 3 | `knights-knaves` | Self-referential truth-table deduction | `Bob` | **PASS** (`Bob`, 365.5 tok/s, 1.28s, 469 tok) | **PASS** (`Bob`, 374.7 tok/s, 1.92s, 721 tok, 1,317c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/knights-knaves/) |
+| 4 | `scheduling-csp` | Constraint satisfaction and ordering | `Delta` | **PASS** (`Delta`, 376.1 tok/s, 0.94s, 355 tok) | **PASS** (`Delta`, 397.6 tok/s, 1.16s, 462 tok, 474c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/scheduling-csp/) |
+| 5 | `bayes-base-rate` | Conditional probability (base-rate Bayes) | `25` | **PASS** (`25`, 486.0 tok/s, 1.07s, 520 tok) | **PASS** (`25`, 442.9 tok/s, 0.77s, 341 tok, 115c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/bayes-base-rate/) |
+| 6 | `state-tracking` | Sequential state tracking and mutation | `23` | **PASS** (`23`, 525.6 tok/s, 0.76s, 400 tok) | **PASS** (`23`, 568.5 tok/s, 1.07s, 606 tok, 462c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/state-tracking/) |
+| 7 | `code-trace` | Algorithmic control-flow simulation | `68` | **PASS** (`68`, 543.6 tok/s, 0.68s, 368 tok) | **PASS** (`68`, 484.1 tok/s, 1.45s, 700 tok, 478c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/code-trace/) |
+| 8 | `adversarial-pigeonhole` | Adversarial worst-case combinatorics | `21` | **FAIL** (`9`, 312.0 tok/s, 3.31s, 1,032 tok) | **PASS** (`21`, 336.6 tok/s, 2.35s, 792 tok, 1,373c think) | **+thinking fixed** | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/adversarial-pigeonhole/) |
+| 9 | `modular-crt` | Modular arithmetic (staggered schedules) | `58` | **PASS** (`58`, 435.1 tok/s, 1.78s, 775 tok) | **PASS** (`58`, 502.2 tok/s, 1.39s, 698 tok, 379c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/modular-crt/) |
+| 10 | `dedup-invariant` | Non-linear ratio conservation invariant | `100` | **PASS** (`100`, 451.2 tok/s, 0.69s, 310 tok) | **PASS** (`100`, 358.2 tok/s, 0.62s, 221 tok, 490c think) | both pass | [Before/After](https://recipes.c21r.com/logic/qwen4-35b-obliterated-exl3-5090/dedup-invariant/) |
 
 ### speculative decoding (drafted vs undrafted)
 

@@ -3,7 +3,7 @@ licensed under the MIT License; see LICENSE.
 
 The inference engine built and served by this recipe is TensorFold (https://github.com/ashhart/TensorFold,
 Apache License 2.0, copyright the TensorFold contributors), extended on the `qwen4-35b-5090` branch of
-BobClawblaw/TensorFold (https://github.com/BobClawblaw/TensorFold/tree/qwen4-35b-5090) under the same
+cantkow/TensorFold (https://github.com/cantkow/TensorFold/tree/qwen4-35b-5090) under the same
 Apache License 2.0; see LICENSES/Apache-2.0.txt.
 
 The default target checkpoint, Blackfrost-AI/Cyber-Frost-35B-NVFP4
